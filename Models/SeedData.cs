@@ -51,6 +51,30 @@ public static class SeedData
                     Genre = "Western",
                     Price = 3.99M,
                     Rating = "PG"
+                },
+                new Movie
+                {
+                    Title = "The Fellowship of the Ring",
+                    ReleaseDate = DateTime.Parse("2001-12-19"),
+                    Genre = "Fantasy",
+                    Price = 10.99M,
+                    Rating = "PG-13"
+                },
+                new Movie
+                {
+                    Title = "The Two Towers",
+                    ReleaseDate = DateTime.Parse("2002-12-18"),
+                    Genre = "Fantasy",
+                    Price = 10.99M,
+                    Rating = "PG-13"
+                },
+                new Movie
+                {
+                    Title = "The Return of the King",
+                    ReleaseDate = DateTime.Parse("2003-12-17"),
+                    Genre = "Fantasy",
+                    Price = 10.99M,
+                    Rating = "PG-13"
                 }
             );
             context.SaveChanges();

@@ -20,38 +20,57 @@ namespace MvcMovie.Controllers
         }
 
         // GET: Movies
-        public async Task<IActionResult> Index(string movieGenre, string searchString)
+        public async Task<IActionResult> Index(string movieGenre, string searchString, string selectedYear)
         {
             if (_context.Movie == null)
             {
-                return Problem("Entity set 'MvcMovieContext.Movie'  is null.");
+                return Problem("Entity set 'MvcMovieContext.Movie' is null.");
             }
 
-            // Use LINQ to get list of genres.
+            // Get genres ordered alphabetically
             IQueryable<string> genreQuery = from m in _context.Movie
                                             orderby m.Genre
                                             select m.Genre;
+
+            // Get years as strings ordered ascending
+            IQueryable<string> yearQuery = from m in _context.Movie
+                                        orderby m.ReleaseDate.Year
+                                        select m.ReleaseDate.Year.ToString();
+
             var movies = from m in _context.Movie
                         select m;
 
+            // Filter by title search string (case insensitive)
             if (!string.IsNullOrEmpty(searchString))
             {
                 movies = movies.Where(s => s.Title!.ToUpper().Contains(searchString.ToUpper()));
             }
 
+            // Filter by genre
             if (!string.IsNullOrEmpty(movieGenre))
             {
                 movies = movies.Where(x => x.Genre == movieGenre);
             }
 
-            var movieGenreVM = new MovieGenreViewModel
+            // Filter by selected year or newer
+            if (!string.IsNullOrEmpty(selectedYear) && int.TryParse(selectedYear, out int year))
+            {
+                movies = movies.Where(m => m.ReleaseDate.Year >= year);
+            }
+
+            var movieFilterVM = new MovieFilterViewModel
             {
                 Genres = new SelectList(await genreQuery.Distinct().ToListAsync()),
-                Movies = await movies.ToListAsync()
+                Years = new SelectList(await yearQuery.Distinct().ToListAsync()),
+                Movies = await movies.ToListAsync(),
+                MovieGenre = movieGenre,
+                SelectedYear = selectedYear,
+                SearchString = searchString
             };
 
-            return View(movieGenreVM);
+            return View(movieFilterVM);
         }
+
 
         // GET: Movies/Details/5
         public async Task<IActionResult> Details(int? id)

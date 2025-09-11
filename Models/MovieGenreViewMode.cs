@@ -3,10 +3,14 @@ using System.Collections.Generic;
 
 namespace MvcMovie.Models;
 
-public class MovieGenreViewModel
+public class MovieFilterViewModel
 {
     public List<Movie>? Movies { get; set; }
     public SelectList? Genres { get; set; }
     public string? MovieGenre { get; set; }
+
+    public SelectList? Years { get; set; } = new SelectList(new List<string>());
+    public string? SelectedYear { get; set; }
+
     public string? SearchString { get; set; }
 }
